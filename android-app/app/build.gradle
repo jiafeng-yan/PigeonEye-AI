@@ -1,0 +1,81 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.pigeon.iris'
+    compileSdk 34 // 或者你当前的 SDK 版本
+
+    defaultConfig {
+        applicationId "com.pigeon.iris"
+        minSdk 26 // Android 8.0+
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        
+        // 这一步对于 TFLite 能够读取 assets 模型至关重要
+        aaptOptions {
+            noCompress "tflite"
+        }
+        // This block is different from the one you use to link Gradle
+        // to your CMake or ndk-build script.
+        externalNativeBuild {
+            // For ndk-build, instead use the ndkBuild block.
+            cmake {
+                // Passes optional arguments to CMake.
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
+    }
+
+    buildFeatures {
+        viewBinding true // 我们使用 ViewBinding 来简化 UI 代码
+    }
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        jniLibs {
+            // 强制使用传统打包方式（解压 .so 文件），这对 TFLite 兼容性更好
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+    // 1. CameraX (相机)
+    def camerax_version = "1.4.0"
+    implementation "androidx.camera:camera-core:${camerax_version}"
+    implementation "androidx.camera:camera-camera2:${camerax_version}"
+    implementation "androidx.camera:camera-lifecycle:${camerax_version}"
+    implementation "androidx.camera:camera-view:${camerax_version}"
+
+    // 2. TensorFlow Lite (模型推理)
+//    implementation 'org.tensorflow:tensorflow-lite:2.14.0'
+//    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
+//    implementation 'org.tensorflow:tensorflow-lite-gpu:2.14.0'
+    // 升级到 2.16.1 以支持 Android 15 的 16KB 对齐
+//    implementation 'org.tensorflow:tensorflow-lite:2.17.0'
+//    implementation 'org.tensorflow:tensorflow-lite-gpu:2.17.0'
+//    // Support 库保持 0.4.4 即可，它是最新的
+//    implementation 'org.tensorflow:tensorflow-lite-support:0.5.0'
+
+    // ✅ 添加 ONNX Runtime
+    // 1.18.0 是目前的稳定版本，兼容性很好
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.23.2'
+
+    // 3. 常用工具
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+}
+//// 强制所有 TFLite 相关库使用相同的 2.16.1 版本，防止冲突
+//configurations.all {
+//    resolutionStrategy {
+//        force 'org.tensorflow:tensorflow-lite:2.17.0'
+//        force 'org.tensorflow:tensorflow-lite-api:2.17.0'
+//    }
+//}

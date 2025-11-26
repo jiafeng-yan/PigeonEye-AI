@@ -1,0 +1,60 @@
+# =========== Android ===========
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+output.json
+
+# Android App 内部的构建文件
+android-app/app/build/
+android-app/.idea/
+android-app/local.properties
+
+# =========== Python / AI ===========
+# 字节码
+__pycache__/
+*.pyc
+
+# 虚拟环境 (非常重要，不要上传 venv)
+venv/
+.venv/
+env/
+.env/
+
+# YOLO & PyTorch 训练产出 (通常很大，建议忽略)
+# 如果你想上传最终模型，请手动强制添加，或者只保留 weights/best.pt
+runs/
+*.pt
+*.pth
+*.onnx
+*.tflite
+
+# 数据集 (图片通常很大，不要上传)
+data/
+datasets/
+pseudolabels_for_review/
+yolo_dataset_v1/
+yolo_dataset_v2/
+*.jpg
+*.png
+*.jpeg
+
+# VS Code / JetBrains 配置
+.vscode/
+.idea/
+
+# ===========这是例外规则===========
+# 如果你想上传 assets 里的模型文件，需要加感叹号排除忽略
+!android-app/app/src/main/assets/*.tflite
+!android-app/app/src/main/assets/*.onnx
+!android-app/app/src/main/assets/*.json
+# APP logo
+!android-app/app/src/main/ic_launcher-playstore.png
+
+# git rm --cached $(git ls-files -i --exclude-from=.gitignore)

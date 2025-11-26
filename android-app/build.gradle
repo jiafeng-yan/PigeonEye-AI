@@ -1,0 +1,6 @@
+// Top-level build file
+plugins {
+    // AGP 8.3.0 ~ 8.4.0 都可以配合 Gradle 8.7 完美工作
+    id 'com.android.application' version '8.3.1' apply false
+    id 'com.android.library' version '8.3.1' apply false
+}
