@@ -10,6 +10,9 @@
 
 -----
 
+## 📥 下载体验
+[点击这里下载最新 Android APK](https://github.com/jiafeng-yan/PigeonEye-AI/releases/latest)
+
 ## 📖 课设概要
 
 ### 核心功能

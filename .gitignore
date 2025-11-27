@@ -5,11 +5,13 @@
 /.idea/
 .DS_Store
 /build/
+/release/
 /captures/
 .externalNativeBuild/
 .cxx/
 *.apk
 output.json
+keystore/
 
 # Android App 内部的构建文件
 android-app/app/build/
